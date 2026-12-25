@@ -11,10 +11,10 @@ that work on a real `MELK-OA10` in [elk-lights](https://github.com/malpacos/elk-
 ## Install
 
 You need an ESP32-C3 board with 4 MB of flash and a USB data cable. This erases the board. Use the
-`..._full.bin` file:
+`..._full.bin` file from the [latest release](https://github.com/malpacos/WLED/releases/latest):
 
 ```bash
-esptool --chip esp32c3 write_flash --erase-all 0x0 WLED_16.1.0_ESP32-C3-ELK_full.bin
+esptool --chip esp32c3 write_flash --erase-all 0x0 WLED_16.1.0-elk.1_ESP32-C3-ELK_full.bin
 ```
 
 1. Join the WiFi network `WLED-AP`, password `wled1234`, and open <http://4.3.2.1>.
@@ -25,7 +25,14 @@ esptool --chip esp32c3 write_flash --erase-all 0x0 WLED_16.1.0_ESP32-C3-ELK_full
 Bluetooth starts once WiFi is connected, or two minutes after power-on without WiFi. The board
 takes the MELK/ELK light with the strongest signal and stays with it from then on.
 
-Later versions can be installed under **Config > Security & Updates** with the file without `_full`.
+### Update over WiFi
+
+Open **Config > Security & Updates > Update WLED**. Settings and presets are kept. Either
+
+- press **Auto update** to install the latest release of this fork, or
+- choose a file under **Manual upload**. Use the one without `_full`.
+
+The board never updates by itself. The Bluetooth light is released during an update.
 
 ## What the light shows
 
@@ -73,3 +80,7 @@ Tests of the light's protocol and of the choice of colors and effects, on a comp
 ```bash
 g++ -std=c++11 -Wall -Wextra -o /tmp/test_elk_light usermods/elk_ble/test/test_elk_light.cpp && /tmp/test_elk_light
 ```
+
+To release a version, raise `version` in `package.json` and build. Then create a GitHub release with
+the tag `v<version>` and attach the file from `build_output/release` under its own name. The update
+page finds it by that name.

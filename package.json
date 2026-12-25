@@ -1,6 +1,6 @@
 {
   "name": "wled",
-  "version": "16.1.0",
+  "version": "16.1.0-elk.1",
   "description": "Tools for WLED project",
   "main": "tools/cdata.js",
   "directories": {
