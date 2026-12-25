@@ -812,6 +812,9 @@ void WLED::initConnection()
 #endif // WLED_ENABLE_WPA_ENTERPRISE
 
 #ifdef ARDUINO_ARCH_ESP32
+    #ifdef WLED_BLE_COEX
+    noWifiSleep = false; // the chip aborts if WiFi never sleeps while Bluetooth is on
+    #endif
     DEBUG_PRINT("WiFi maxTxPower set to "); DEBUG_PRINT(txPower);
     DEBUG_PRINT("; WiFi sleep "); DEBUG_PRINTLN(noWifiSleep ? "disabled.":"enabled.");
     WiFi.setTxPower(wifi_power_t(txPower));

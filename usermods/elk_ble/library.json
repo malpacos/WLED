@@ -1,0 +1,7 @@
+{
+  "name": "elk_ble",
+  "build": { "libArchive": false },
+  "dependencies": {
+    "h2zero/NimBLE-Arduino": "2.6.1"
+  }
+}

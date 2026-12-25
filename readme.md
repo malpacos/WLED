@@ -1,3 +1,7 @@
+> **Fork for ELK/MELK Bluetooth lights.** WLED 16.1.0 for the ESP32-C3 that controls a Bluetooth light
+> string instead of wired LEDs. See [usermods/elk_ble](usermods/elk_ble/readme.md) to install it.
+> Everything else is unchanged, except that the GitHub workflows are removed.
+
 <p align="center">
   <a href="https://kno.wled.ge"><img src="https://s.wled.me/logo.svg" alt="WLED"></a><br>
   <a href="https://github.com/wled-dev/WLED/releases"><img src="https://img.shields.io/github/release/wled-dev/WLED.svg?style=flat-square"></a>
